@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Hybrid Attendance System - Palestine Schools</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="quantum-background"></div>
+    
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <div class="quantum-logo">
+                    <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="25" cy="25" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="25" cy="25" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="25" cy="25" r="4" fill="currentColor"/>
+                        <line x1="25" y1="5" x2="25" y2="15" stroke="currentColor" stroke-width="2"/>
+                        <line x1="25" y1="35" x2="25" y2="45" stroke="currentColor" stroke-width="2"/>
+                        <line x1="5" y1="25" x2="15" y2="25" stroke="currentColor" stroke-width="2"/>
+                        <line x1="35" y1="25" x2="45" y2="25" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Quantum Hybrid Attendance</h1>
+                    <p class="subtitle">Optimizing Education for Palestinian Students</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-view="input">Input</button>
+                <button class="nav-btn" data-view="optimizer">Optimize</button>
+                <button class="nav-btn" data-view="results">Results</button>
+                <button class="nav-btn" data-view="feedback">Feedback</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Input View -->
+            <section id="input-view" class="view active">
+                <div class="view-header">
+                    <h2>Daily Constraints Input</h2>
+                    <p>Configure school capacities and student conditions</p>
+                </div>
+
+                <div class="two-column">
+                    <!-- School Input -->
+                    <div class="card school-card">
+                        <div class="card-header">
+                            <h3>School Configuration</h3>
+                            <span class="badge">Admin</span>
+                        </div>
+                        <form id="school-form">
+                            <div class="form-group">
+                                <label for="school-name">School Name</label>
+                                <input type="text" id="school-name" placeholder="e.g., Al-Quds Secondary School" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="classroom-capacity">Classroom Capacity</label>
+                                    <input type="number" id="classroom-capacity" placeholder="e.g., 30" min="10" max="100" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bus-seats">Available Bus Seats</label>
+                                    <input type="number" id="bus-seats" placeholder="e.g., 40" min="0" max="200" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="lab-capacity">Lab Capacity</label>
+                                    <input type="number" id="lab-capacity" placeholder="e.g., 20" min="0" max="50" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="energy-limit">Energy Limit (kWh)</label>
+                                    <input type="number" id="energy-limit" placeholder="e.g., 100" min="10" max="500" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="special-event">Special Event Today</label>
+                                <select id="special-event">
+                                    <option value="none">None</option>
+                                    <option value="exam">Exam Day</option>
+                                    <option value="lab-work">Lab Work Required</option>
+                                    <option value="presentation">Student Presentations</option>
+                                    <option value="cultural">Cultural Event</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Save School Config</button>
+                        </form>
+                    </div>
+
+                    <!-- Student Input -->
+                    <div class="card student-card">
+                        <div class="card-header">
+                            <h3>Add Students</h3>
+                            <span class="badge badge-student">Student</span>
+                        </div>
+                        <form id="student-form">
+                            <div class="form-group">
+                                <label for="student-name">Student Name</label>
+                                <input type="text" id="student-name" placeholder="e.g., Ahmed Mahmoud" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="distance">Distance to School (km)</label>
+                                    <input type="number" id="distance" placeholder="e.g., 5" min="0" max="50" step="0.5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="risk-level">Road Risk Level</label>
+                                    <select id="risk-level" required>
+                                        <option value="1">Low Risk</option>
+                                        <option value="3">Medium Risk</option>
+                                        <option value="5">High Risk (Checkpoints)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="internet-quality">Internet Quality</label>
+                                    <select id="internet-quality" required>
+                                        <option value="excellent">Excellent</option>
+                                        <option value="good">Good</option>
+                                        <option value="fair">Fair</option>
+                                        <option value="poor">Poor</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="transport">Transport Available</label>
+                                    <select id="transport" required>
+                                        <option value="yes">Yes</option>
+                                        <option value="no">No</option>
+                                        <option value="sometimes">Sometimes</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="priority">Priority Level</label>
+                                <select id="priority" required>
+                                    <option value="normal">Normal</option>
+                                    <option value="high">High (Special Needs)</option>
+                                    <option value="urgent">Urgent (Critical Exam)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="preference">Attendance Preference</label>
+                                <select id="preference" required>
+                                    <option value="physical">Prefer Physical</option>
+                                    <option value="online">Prefer Online</option>
+                                    <option value="flexible">Flexible</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-secondary">Add Student</button>
+                        </form>
+
+                        <div class="student-list" id="student-list">
+                            <h4>Added Students (<span id="student-count">0</span>)</h4>
+                            <div id="students-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Optimizer View -->
+            <section id="optimizer-view" class="view">
+                <div class="view-header">
+                    <h2>Quantum Optimization Engine</h2>
+                    <p>Running hybrid ML-Quantum optimization algorithms</p>
+                </div>
+
+                <div class="optimizer-controls">
+                    <button id="run-optimizer" class="btn btn-quantum">
+                        <span class="btn-icon">⚛</span>
+                        Run Optimization
+                    </button>
+                    <div class="optimizer-status">
+                        <div class="status-indicator" id="status-indicator">
+                            <span class="dot"></span>
+                            <span id="status-text">Ready to optimize</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="algorithm-comparison">
+                    <div class="card algorithm-card">
+                        <div class="card-header">
+                            <h3>ML Prediction Model</h3>
+                            <span class="badge badge-ml">Decision Tree</span>
+                        </div>
+                        <div class="algorithm-info">
+                            <p>Predicting attendance patterns based on historical data and student preferences.</p>
+                            <div class="progress-bar" id="ml-progress">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <div class="metrics" id="ml-metrics"></div>
+                        </div>
+                    </div>
+
+                    <div class="card algorithm-card">
+                        <div class="card-header">
+                            <h3>Quantum Optimizer</h3>
+                            <span class="badge badge-quantum">QAOA</span>
+                        </div>
+                        <div class="algorithm-info">
+                            <p>Solving multi-criteria optimization using Quantum Approximate Optimization Algorithm.</p>
+                            <div class="progress-bar" id="quantum-progress">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <div class="metrics" id="quantum-metrics"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="optimization-log" class="optimization-log"></div>
+            </section>
+
+            <!-- Results View -->
+            <section id="results-view" class="view">
+                <div class="view-header">
+                    <h2>Assignment Results</h2>
+                    <p>Optimized attendance assignments and performance metrics</p>
+                </div>
+
+                <div class="results-summary" id="results-summary"></div>
+
+                <div class="results-grid">
+                    <div class="card">
+                        <h3>Student Assignments</h3>
+                        <div class="assignment-table" id="assignment-table"></div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Performance Metrics</h3>
+                        <div class="metrics-charts">
+                            <canvas id="metrics-chart"></canvas>
+                        </div>
+                        <div class="metrics-comparison" id="metrics-comparison"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>ML vs Quantum Comparison</h3>
+                    <div class="comparison-charts">
+                        <canvas id="comparison-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feedback View -->
+            <section id="feedback-view" class="view">
+                <div class="view-header">
+                    <h2>Feedback & Adaptation</h2>
+                    <p>Collect feedback to improve future optimizations</p>
+                </div>
+
+                <div class="two-column">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Student Feedback</h3>
+                        </div>
+                        <form id="student-feedback-form">
+                            <div class="form-group">
+                                <label for="feedback-student">Student Name</label>
+                                <select id="feedback-student" required>
+                                    <option value="">Select student...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="satisfaction">Assignment Satisfaction</label>
+                                <div class="rating-stars" id="satisfaction-rating">
+                                    <span class="star" data-rating="1">★</span>
+                                    <span class="star" data-rating="2">★</span>
+                                    <span class="star" data-rating="3">★</span>
+                                    <span class="star" data-rating="4">★</span>
+                                    <span class="star" data-rating="5">★</span>
+                                </div>
+                                <input type="hidden" id="satisfaction" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="assignment-worked">Did the assignment work well?</label>
+                                <select id="assignment-worked" required>
+                                    <option value="">Select...</option>
+                                    <option value="yes">Yes, worked perfectly</option>
+                                    <option value="mostly">Mostly worked</option>
+                                    <option value="no">No, had issues</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="student-comments">Comments</label>
+                                <textarea id="student-comments" rows="4" placeholder="Share your experience..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Feedback Summary</h3>
+                        </div>
+                        <div id="feedback-summary">
+                            <div class="feedback-stats">
+                                <div class="stat-card">
+                                    <div class="stat-value" id="avg-satisfaction">0.0</div>
+                                    <div class="stat-label">Avg Satisfaction</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="success-rate">0%</div>
+                                    <div class="stat-label">Success Rate</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="total-feedback">0</div>
+                                    <div class="stat-label">Total Responses</div>
+                                </div>
+                            </div>
+
+                            <div class="adaptation-info">
+                                <h4>Model Adaptation</h4>
+                                <p>The system automatically adjusts optimization weights based on feedback:</p>
+                                <ul>
+                                    <li>ML model retraining with new data points</li>
+                                    <li>QUBO cost function weight adjustment</li>
+                                    <li>Fairness rotation parameter tuning</li>
+                                </ul>
+                                <button id="retrain-btn" class="btn btn-secondary">Trigger Model Update</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
